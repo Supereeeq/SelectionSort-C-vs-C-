@@ -1,2 +1,8 @@
-.git
-.vs
+.vs/
+*.user
+*.suo
+dane.txt
+wyniki_*.txt
+build/
+bin/
+obj/
