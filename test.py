@@ -79,7 +79,6 @@ def zapisz_dane(tablice):
         for tablica in tablice:
             plik.write(" ".join(map(str, tablica)) + "\n")
 
-
 def kompiluj_cpp():
     global PLIK_CPP_EXE
 
@@ -221,7 +220,7 @@ def sprawdz_wyniki(tablice, plik, nazwa):
     return poprawne, bledne
 
 def main():
-    print("========== GENEROWANIE DANYCH ==========")
+    print("GENEROWANIE DANYCH...")
 
     tablice = generuj_dane()
     zapisz_dane(tablice)
@@ -230,7 +229,7 @@ def main():
     print("Dane zapisano w:", PLIK_WEJSCIOWY)
 
     # Kompilacja C#
-    print("\n========== KOMPILACJA C# ==========")
+    print("\nKOMPILACJA C# ...")
 
     try:
         subprocess.run(
@@ -265,7 +264,7 @@ def main():
         PLIK_WYNIKOWY_CPP
     )
 
-    print("\n========== SPRAWDZANIE WYNIKOW ==========")
+    print("\nSPRAWDZANIE WYNIKOW...")
 
     if csharp_ok:
         csharp_poprawne, csharp_bledne = sprawdz_wyniki(

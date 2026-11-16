@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using System.Diagnostics;
@@ -127,10 +126,10 @@ class Program
                         sredniCzas.ToString("F6") + " ms");
                     zapis.WriteLine();
 
-                    Console.WriteLine(
-                        $"Tablica {numerTablicy}: {liczby.Length} elementow | " +
-                        $"Sredni czas: {sredniCzas:F6} ms"
-                    );
+                    // Console.WriteLine(
+                    //     $"Tablica {numerTablicy}: {liczby.Length} elementow | " +
+                    //     $"Sredni czas: {sredniCzas:F6} ms"
+                    // );
 
                     numerTablicy++;
                 }

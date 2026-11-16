@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <fstream>
 #include <sstream>
@@ -38,7 +37,6 @@ void SelectionSort(vector<int>& liczby)
     }
 }
 
-// Sprawdzanie poprawności sortowania
 bool CzyPosortowana(const vector<int>& liczby)
 {
     for (int i = 0; i < (int)liczby.size() - 1; i++)
@@ -52,7 +50,6 @@ bool CzyPosortowana(const vector<int>& liczby)
     return true;
 }
 
-// Wczytywanie liczb z jednego wiersza
 vector<int> WczytajTablice(const string& wiersz)
 {
     vector<int> liczby;
@@ -159,13 +156,11 @@ int main()
 
         double sredniCzas = sumaCzasow / LICZBA_POMIAROW;
 
-        // Końcowe sortowanie
         vector<int> posortowane = liczby;
         SelectionSort(posortowane);
 
         bool poprawna = CzyPosortowana(posortowane);
 
-        // Zapis wyników
         zapis << "Tablica nr " << numerTablicy << endl;
         zapis << "Liczba elementow: " << liczby.size() << endl;
 
@@ -191,11 +186,11 @@ int main()
 
         zapis << endl;
 
-        cout << "Tablica " << numerTablicy
-             << ": " << liczby.size()
-             << " elementow | Sredni czas: "
-             << fixed << setprecision(6)
-             << sredniCzas << " ms" << endl;
+        // cout << "Tablica " << numerTablicy
+        //      << ": " << liczby.size()
+        //      << " elementow | Sredni czas: "
+        //      << fixed << setprecision(6)
+        //      << sredniCzas << " ms" << endl;
 
         numerTablicy++;
     }
