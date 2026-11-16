@@ -1,0 +1,10 @@
+^C:\USERS\PPP\DESKTOP\KUBA\PROGRAMOWANIE\TID\TIDPI-GRUPA\CPP\BUILD\CMAKEFILES\4A5A401D8ACF6B9B26931147DABF2DBC\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ppp/Desktop/Kuba/programowanie/TiD/TiDpi-Grupa/cpp -BC:/Users/ppp/Desktop/Kuba/programowanie/TiD/TiDpi-Grupa/cpp/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/ppp/Desktop/Kuba/programowanie/TiD/TiDpi-Grupa/cpp/build/SelectionSort.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

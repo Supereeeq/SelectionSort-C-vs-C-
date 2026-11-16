@@ -62,7 +62,7 @@ class Program
         }
 
         string plikWejsciowy = Path.Combine(folder, "dane.txt");
-        string plikWynikowy = Path.Combine(folder, "wyniki.txt");
+        string plikWynikowy = Path.Combine(folder, "wyniki_csharp.txt");
 
         Console.WriteLine("Plik wejściowy: " + plikWejsciowy);
         Console.WriteLine("Plik wynikowy: " + plikWynikowy);
