@@ -7,6 +7,7 @@
 #include <chrono>
 #include <iomanip>
 #include <filesystem>
+#include <algorithm>
 
 using namespace std;
 using namespace chrono;
@@ -119,11 +120,13 @@ int main()
     }
 
         zapisCSV << "Numer tablicy;"
-             << "Liczba elementow;"
-             << "Wynik;"
-             << "Sortowanie poprawne;"
-             << "Sredni czas sortowania (ms)"
-             << endl;
+            << "Liczba elementow;"
+            << "Wynik;"
+            << "Sortowanie poprawne;"
+            << "Sredni czas sortowania (ms)"
+            << "Mediana (ms);"
+            << "Rozrzut (ms)"
+            << endl;
 
     string wiersz;
     int numerTablicy = 1;
@@ -142,6 +145,7 @@ int main()
 
         // Właściwe pomiary
         double sumaCzasow = 0.0;
+        vector<double> czasy;
 
         for (int i = 0; i < LICZBA_POMIAROW; i++)
         {
@@ -156,9 +160,26 @@ int main()
             duration<double, milli> czas = koniec - start;
 
             sumaCzasow += czas.count();
+            czasy.push_back(czas.count());
         }
 
         double sredniCzas = sumaCzasow / LICZBA_POMIAROW;
+
+        sort(czasy.begin(), czasy.end());
+
+        double mediana;
+
+        if (czasy.size() % 2 == 0)
+        {
+            mediana = (czasy[czasy.size() / 2 - 1] +
+                    czasy[czasy.size() / 2]) / 2.0;
+        }
+        else
+        {
+            mediana = czasy[czasy.size() / 2];
+        }
+
+        double rozrzut = czasy.back() - czasy.front();
 
         vector<int> posortowane = liczby;
         SelectionSort(posortowane);
@@ -188,6 +209,12 @@ int main()
         zapis << "Sredni czas sortowania: "
               << sredniCzas << " ms" << endl;
 
+        zapis << "Mediana czasu sortowania: "
+              << mediana << " ms" << endl;
+
+        zapis << "Rozrzut czasow sortowania: "
+              << rozrzut << " ms" << endl;
+
         zapis << endl;
 
         zapisCSV << numerTablicy << ";";
@@ -208,9 +235,10 @@ int main()
         zapisCSV << (poprawna ? "TAK" : "NIE") << ";";
 
         zapisCSV << fixed << setprecision(6)
-                 << sredniCzas << endl;
+                 << sredniCzas << ";"
+                 << mediana << ";"
+                 << rozrzut << endl;
 
-                 
         numerTablicy++;
     }
 

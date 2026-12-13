@@ -77,8 +77,8 @@ class Program
             {
                 int numerTablicy = 1;
 
-                zapisCsv.WriteLine("Numer tablicy;Liczba elementow;Wynik;Sortowanie poprawne;Sredni czas sortowania");
-                
+                zapisCsv.WriteLine("Numer tablicy;Liczba elementow;Wynik;Sortowanie poprawne;Sredni czas sortowania (ms);Mediana (ms);Rozrzut");
+
                 foreach (string wiersz in wiersze)
                 {
                     int[] liczby;
@@ -103,6 +103,7 @@ class Program
                     }
 
                     double sumaCzasow = 0;
+                    List<double> czasy = new List<double>();
 
                     for (int i = 0; i < LICZBA_POMIAROW; i++)
                     {
@@ -114,11 +115,28 @@ class Program
 
                         stoper.Stop();
 
-                        sumaCzasow += stoper.Elapsed.TotalMilliseconds;
+                        double czas = stoper.Elapsed.TotalMilliseconds;
+                        sumaCzasow += czas;
+                        czasy.Add(czas);
                     }
 
-                    double sredniCzas =
-                        sumaCzasow / LICZBA_POMIAROW;
+                    double sredniCzas = sumaCzasow / LICZBA_POMIAROW;
+                    czasy.Sort();
+
+                    double mediana;
+
+                    if (czasy.Count % 2 == 0)
+                    {
+                        mediana = (czasy[czasy.Count / 2 - 1] +
+                                czasy[czasy.Count / 2]) / 2.0;
+                    }
+                    else
+                    {
+                        mediana = czasy[czasy.Count / 2];
+                    }
+
+                    double rozrzut = czasy[czasy.Count - 1] - czasy[0];
+
 
                     int[] posortowane = (int[])liczby.Clone();
                     SelectionSort(posortowane);
@@ -133,6 +151,10 @@ class Program
                         (poprawna ? "TAK" : "NIE"));
                     zapisTxt.WriteLine("Sredni czas sortowania: " +
                         sredniCzas.ToString("F6") + " ms");
+                    zapisTxt.WriteLine("Mediana czasu sortowania: " +
+                        mediana.ToString("F6") + " ms");
+                    zapisTxt.WriteLine("Rozrzut czasow sortowania: " +
+                        rozrzut.ToString("F6") + " ms");
                     zapisTxt.WriteLine();
 
                     zapisCsv.WriteLine(
@@ -140,7 +162,9 @@ class Program
                         liczby.Length + ";" +
                         "\"" + string.Join(", ", posortowane) + "\";" +
                         (poprawna ? "TAK" : "NIE") + ";" +
-                        sredniCzas.ToString("F6")
+                        sredniCzas.ToString("F6") + ";" +
+                        mediana.ToString("F6") + ";" +
+                        rozrzut.ToString("F6")
                     );
 
                     numerTablicy++;
