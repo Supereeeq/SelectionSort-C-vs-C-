@@ -35,6 +35,7 @@ def generuj_dane():
     tablice = []
 
     tablice.append([]) # test pustej tablicy
+    tablice.append([42]) # test jedno elementowej tablicy
 
     for rozmiar in ROZMIARY_TABLIC:
         for typ in range(4):
