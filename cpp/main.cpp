@@ -123,6 +123,7 @@ int main()
             << "Liczba elementow;"
             << "Wynik;"
             << "Sortowanie poprawne;"
+            << "Łączny czas sortowania (ms);"
             << "Sredni czas sortowania (ms);"
             << "Mediana (ms);"
             << "Rozrzut (ms)"
@@ -206,6 +207,9 @@ int main()
 
         zapis << fixed << setprecision(6);
 
+        zapis << "Łączny czas sortowania: "
+              << sumaCzasow << " ms" << endl;
+
         zapis << "Sredni czas sortowania: "
               << sredniCzas << " ms" << endl;
 
@@ -235,6 +239,7 @@ int main()
         zapisCSV << (poprawna ? "TAK" : "NIE") << ";";
 
         zapisCSV << fixed << setprecision(6)
+                 << sumaCzasow << ";"
                  << sredniCzas << ";"
                  << mediana << ";"
                  << rozrzut << endl;

@@ -169,7 +169,7 @@ def uruchom_program(nazwa, program, plik_wynikowy):
 def odczytaj_wyniki(plik):
     wyniki = []
 
-    with open(plik, "r") as f:
+    with open(plik, "r", encoding="utf-8") as f:
         for linia in f:
             linia = linia.strip()
 

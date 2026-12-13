@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Diagnostics;
+using System.Globalization;
 
 class Program
 {
@@ -47,6 +48,10 @@ class Program
 
     static void Main()
     {
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+
+        
         string folder = AppDomain.CurrentDomain.BaseDirectory;
 
         while (folder != null && !File.Exists(Path.Combine(folder, "dane.txt")))
@@ -77,7 +82,7 @@ class Program
             {
                 int numerTablicy = 1;
 
-                zapisCsv.WriteLine("Numer tablicy;Liczba elementow;Wynik;Sortowanie poprawne;Sredni czas sortowania (ms);Mediana (ms);Rozrzut");
+                zapisCsv.WriteLine("Numer tablicy;Liczba elementow;Wynik;Sortowanie poprawne;Łączny czas sortowania (ms);Sredni czas sortowania (ms);Mediana (ms);Rozrzut");
 
                 foreach (string wiersz in wiersze)
                 {
@@ -149,6 +154,8 @@ class Program
                         string.Join(", ", posortowane));
                     zapisTxt.WriteLine("Sortowanie poprawne: " +
                         (poprawna ? "TAK" : "NIE"));
+                    zapisTxt.WriteLine("Łączny czas sortowania: " +
+                        sumaCzasow.ToString("F6") + " ms");
                     zapisTxt.WriteLine("Sredni czas sortowania: " +
                         sredniCzas.ToString("F6") + " ms");
                     zapisTxt.WriteLine("Mediana czasu sortowania: " +
@@ -162,6 +169,7 @@ class Program
                         liczby.Length + ";" +
                         "\"" + string.Join(", ", posortowane) + "\";" +
                         (poprawna ? "TAK" : "NIE") + ";" +
+                        sumaCzasow.ToString("F6") + ";" +
                         sredniCzas.ToString("F6") + ";" +
                         mediana.ToString("F6") + ";" +
                         rozrzut.ToString("F6")
