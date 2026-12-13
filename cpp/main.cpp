@@ -123,7 +123,7 @@ int main()
             << "Liczba elementow;"
             << "Wynik;"
             << "Sortowanie poprawne;"
-            << "Sredni czas sortowania (ms)"
+            << "Sredni czas sortowania (ms);"
             << "Mediana (ms);"
             << "Rozrzut (ms)"
             << endl;
@@ -149,9 +149,9 @@ int main()
 
         for (int i = 0; i < LICZBA_POMIAROW; i++)
         {
-            vector<int> kopia = liczby;
-
             auto start = steady_clock::now();
+
+            vector<int> kopia = liczby;
 
             SelectionSort(kopia);
 

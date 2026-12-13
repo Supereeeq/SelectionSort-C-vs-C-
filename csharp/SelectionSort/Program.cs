@@ -107,9 +107,9 @@ class Program
 
                     for (int i = 0; i < LICZBA_POMIAROW; i++)
                     {
-                        int[] kopia = (int[])liczby.Clone();
-
                         Stopwatch stoper = Stopwatch.StartNew();
+                        
+                        int[] kopia = (int[])liczby.Clone();
 
                         SelectionSort(kopia);
 
