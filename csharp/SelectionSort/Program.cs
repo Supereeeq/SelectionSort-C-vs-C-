@@ -77,14 +77,21 @@ class Program
 
                 foreach (string wiersz in wiersze)
                 {
+                    int[] liczby;
                     if (string.IsNullOrWhiteSpace(wiersz))
-                        continue;
+                    {
+                        liczby = Array.Empty<int>();
+                    }
+                    else
+                    {
+                        liczby = wiersz
+                            .Split(new char[] { ' ', '\t', ',', ';' })
+                                //    StringSplitOptions.RemoveEmptyEntries)
+                            .Select(int.Parse)
+                            .ToArray();
+                    }
 
-                    int[] liczby = wiersz
-                        .Split(new char[] { ' ', '\t', ',', ';' },
-                               StringSplitOptions.RemoveEmptyEntries)
-                        .Select(int.Parse)
-                        .ToArray();
+
 
                     // Rozgrzewka - wyniki nie są mierzone
                     for (int i = 0; i < LICZBA_ROZGRZEWEK; i++)

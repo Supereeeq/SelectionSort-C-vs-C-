@@ -23,9 +23,8 @@ PLIK_WYNIKOWY_CPP = FOLDER / "wyniki_cpp.txt"
 
 PROGRAM_CSHARP = FOLDER_CSHARP / "bin" / "Release" / "net9.0" / "SelectionSort.dll"
 
-LICZBA_TABLIC = 100
-MIN_ELEMENTOW = 1
-MAX_ELEMENTOW = 100
+ROZMIARY_TABLIC = [100, 500, 1000]
+LICZBA_TABLIC_NA_ZESTAW = 20
 
 MIN_WARTOSC = -1000
 MAX_WARTOSC = 1000
@@ -35,42 +34,41 @@ random.seed(42)
 def generuj_dane():
     tablice = []
 
-    for i in range(LICZBA_TABLIC):
-        rozmiar = random.randint(
-            MIN_ELEMENTOW, MAX_ELEMENTOW
-        )
+    tablice.append([]) # test pustej tablicy
 
-        typ = i % 4
+    for rozmiar in ROZMIARY_TABLIC:
+        for typ in range(4):
+            for i in range(LICZBA_TABLIC_NA_ZESTAW):
 
-        if typ == 0:
-            # Losowe
-            tablica = [
-                random.randint(MIN_WARTOSC, MAX_WARTOSC)
-                for _ in range(rozmiar)
-            ]
+                if typ == 0:
+                    # Losowe
+                    tablica = [
+                        random.randint(MIN_WARTOSC, MAX_WARTOSC)
+                        for _ in range(rozmiar)
+                    ]
 
-        elif typ == 1:
-            # Rosnące
-            tablica = sorted([
-                random.randint(MIN_WARTOSC, MAX_WARTOSC)
-                for _ in range(rozmiar)
-            ])
+                elif typ == 1:
+                    # Rosnące
+                    tablica = sorted([
+                        random.randint(MIN_WARTOSC, MAX_WARTOSC)
+                        for _ in range(rozmiar)
+                    ])
 
-        elif typ == 2:
-            # Malejące
-            tablica = sorted([
-                random.randint(MIN_WARTOSC, MAX_WARTOSC)
-                for _ in range(rozmiar)
-            ], reverse=True)
+                elif typ == 2:
+                    # Malejące
+                    tablica = sorted([
+                        random.randint(MIN_WARTOSC, MAX_WARTOSC)
+                        for _ in range(rozmiar)
+                    ], reverse=True)
 
-        else:
-            # Powtórzenia
-            tablica = [
-                random.randint(-10, 10)
-                for _ in range(rozmiar)
-            ]
+                else:
+                    # Powtórzenia
+                    tablica = [
+                        random.randint(-10, 10)
+                        for _ in range(rozmiar)
+                    ]
 
-        tablice.append(tablica)
+                tablice.append(tablica)
 
     return tablice
 
@@ -174,8 +172,8 @@ def odczytaj_wyniki(plik):
         for linia in f:
             linia = linia.strip()
 
-            if linia.startswith("Wynik: "):
-                tekst = linia[len("Wynik: "):]
+            if linia.startswith("Wynik:"):
+                tekst = linia[len("Wynik:"):]
 
                 if tekst:
                     tablica = list(map(int, tekst.split(", ")))
