@@ -97,6 +97,7 @@ int main()
 
     fs::path plikWejsciowy = folder / "dane.txt";
     fs::path plikWynikowy = folder / "wyniki_cpp.txt";
+    fs::path plikCSV = folder / "wyniki_cpp.csv";
 
     cout << "Plik wejsciowy: " << plikWejsciowy << endl;
 
@@ -109,25 +110,28 @@ int main()
     }
 
     ofstream zapis(plikWynikowy);
+    ofstream zapisCSV(plikCSV);
 
-    if (!zapis.is_open())
+    if (!zapis.is_open() || !zapisCSV.is_open())
     {
-        cout << "Nie mozna utworzyc pliku wynikowego!" << endl;
+        cout << "Nie mozna utworzyc plikow wynikowych!" << endl;
         return 1;
     }
+
+        zapisCSV << "Numer tablicy;"
+             << "Liczba elementow;"
+             << "Wynik;"
+             << "Sortowanie poprawne;"
+             << "Sredni czas sortowania (ms)"
+             << endl;
 
     string wiersz;
     int numerTablicy = 1;
 
     while (getline(wejscie, wiersz))
     {
-        // if (wiersz.empty())
-        //     continue;
 
         vector<int> liczby = WczytajTablice(wiersz);
-
-        // if (liczby.empty())
-        //     continue;
 
         // Rozgrzewka - wyniki nie są mierzone
         for (int i = 0; i < LICZBA_ROZGRZEWEK; i++)
@@ -186,12 +190,27 @@ int main()
 
         zapis << endl;
 
-        // cout << "Tablica " << numerTablicy
-        //      << ": " << liczby.size()
-        //      << " elementow | Sredni czas: "
-        //      << fixed << setprecision(6)
-        //      << sredniCzas << " ms" << endl;
+        zapisCSV << numerTablicy << ";";
+        zapisCSV << liczby.size() << ";";
 
+        zapisCSV << "\"";
+
+        for (size_t i = 0; i < posortowane.size(); i++)
+        {
+            if (i > 0)
+                zapisCSV << ", ";
+
+            zapisCSV << posortowane[i];
+        }
+
+        zapisCSV << "\";";
+
+        zapisCSV << (poprawna ? "TAK" : "NIE") << ";";
+
+        zapisCSV << fixed << setprecision(6)
+                 << sredniCzas << endl;
+
+                 
         numerTablicy++;
     }
 

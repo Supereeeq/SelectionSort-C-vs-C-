@@ -3,6 +3,7 @@
 *.suo
 dane.txt
 wyniki_*.txt
+wyniki_*.csv
 build/
 bin/
 obj/

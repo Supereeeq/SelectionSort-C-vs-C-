@@ -62,6 +62,7 @@ class Program
 
         string plikWejsciowy = Path.Combine(folder, "dane.txt");
         string plikWynikowy = Path.Combine(folder, "wyniki_csharp.txt");
+        string plikCsv = Path.Combine(folder, "wyniki_csharp.csv");
 
         Console.WriteLine("Plik wejściowy: " + plikWejsciowy);
         Console.WriteLine("Plik wynikowy: " + plikWynikowy);
@@ -71,10 +72,13 @@ class Program
         {
             string[] wiersze = File.ReadAllLines(plikWejsciowy);
 
-            using (StreamWriter zapis = new StreamWriter(plikWynikowy))
+            using (StreamWriter zapisTxt = new StreamWriter(plikWynikowy))
+            using (StreamWriter zapisCsv = new StreamWriter(plikCsv))
             {
                 int numerTablicy = 1;
 
+                zapisCsv.WriteLine("Numer tablicy;Liczba elementow;Wynik;Sortowanie poprawne;Sredni czas sortowania");
+                
                 foreach (string wiersz in wiersze)
                 {
                     int[] liczby;
@@ -90,8 +94,6 @@ class Program
                             .Select(int.Parse)
                             .ToArray();
                     }
-
-
 
                     // Rozgrzewka - wyniki nie są mierzone
                     for (int i = 0; i < LICZBA_ROZGRZEWEK; i++)
@@ -123,20 +125,23 @@ class Program
 
                     bool poprawna = CzyPosortowana(posortowane);
 
-                    zapis.WriteLine("Tablica nr " + numerTablicy);
-                    zapis.WriteLine("Liczba elementow: " + liczby.Length);
-                    zapis.WriteLine("Wynik: " +
+                    zapisTxt.WriteLine("Tablica nr " + numerTablicy);
+                    zapisTxt.WriteLine("Liczba elementow: " + liczby.Length);
+                    zapisTxt.WriteLine("Wynik: " +
                         string.Join(", ", posortowane));
-                    zapis.WriteLine("Sortowanie poprawne: " +
+                    zapisTxt.WriteLine("Sortowanie poprawne: " +
                         (poprawna ? "TAK" : "NIE"));
-                    zapis.WriteLine("Sredni czas sortowania: " +
+                    zapisTxt.WriteLine("Sredni czas sortowania: " +
                         sredniCzas.ToString("F6") + " ms");
-                    zapis.WriteLine();
+                    zapisTxt.WriteLine();
 
-                    // Console.WriteLine(
-                    //     $"Tablica {numerTablicy}: {liczby.Length} elementow | " +
-                    //     $"Sredni czas: {sredniCzas:F6} ms"
-                    // );
+                    zapisCsv.WriteLine(
+                        numerTablicy + ";" +
+                        liczby.Length + ";" +
+                        "\"" + string.Join(", ", posortowane) + "\";" +
+                        (poprawna ? "TAK" : "NIE") + ";" +
+                        sredniCzas.ToString("F6")
+                    );
 
                     numerTablicy++;
                 }
