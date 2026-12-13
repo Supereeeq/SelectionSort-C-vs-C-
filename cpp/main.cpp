@@ -121,13 +121,13 @@ int main()
 
     while (getline(wejscie, wiersz))
     {
-        if (wiersz.empty())
-            continue;
+        // if (wiersz.empty())
+        //     continue;
 
         vector<int> liczby = WczytajTablice(wiersz);
 
-        if (liczby.empty())
-            continue;
+        // if (liczby.empty())
+        //     continue;
 
         // Rozgrzewka - wyniki nie są mierzone
         for (int i = 0; i < LICZBA_ROZGRZEWEK; i++)
