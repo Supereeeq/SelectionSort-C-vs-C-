@@ -101,9 +101,10 @@ class Program
                     }
 
                     // Rozgrzewka - wyniki nie są mierzone
+                    int[] kopia = (int[])liczby.Clone();
+
                     for (int i = 0; i < LICZBA_ROZGRZEWEK; i++)
                     {
-                        int[] kopia = (int[])liczby.Clone();
                         SelectionSort(kopia);
                     }
 
@@ -113,8 +114,6 @@ class Program
                     for (int i = 0; i < LICZBA_POMIAROW; i++)
                     {
                         Stopwatch stoper = Stopwatch.StartNew();
-                        
-                        int[] kopia = (int[])liczby.Clone();
 
                         SelectionSort(kopia);
 

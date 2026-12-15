@@ -137,10 +137,11 @@ int main()
 
         vector<int> liczby = WczytajTablice(wiersz);
 
+        vector<int> kopia = liczby;
+
         // Rozgrzewka - wyniki nie są mierzone
         for (int i = 0; i < LICZBA_ROZGRZEWEK; i++)
         {
-            vector<int> kopia = liczby;
             SelectionSort(kopia);
         }
 
@@ -151,8 +152,6 @@ int main()
         for (int i = 0; i < LICZBA_POMIAROW; i++)
         {
             auto start = steady_clock::now();
-
-            vector<int> kopia = liczby;
 
             SelectionSort(kopia);
 
